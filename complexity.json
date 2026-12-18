@@ -1,0 +1,41 @@
+{
+ "lstm_single": {
+  "T": 30,
+  "mac": 182720,
+  "flop": 369940,
+  "act": 4800,
+  "params": 8579,
+  "hidden": 32,
+  "layers": 1,
+  "window": 300,
+  "pool": 10,
+  "mem_bytes_f32": 34316
+ },
+ "lstm_ens": {
+  "flop": 1849700,
+  "params": 42895,
+  "mem_bytes_f32": 171580
+ },
+ "mahony_step_flop": 200,
+ "eskf_step_flop": 14370,
+ "eskf_gnss_update_flop": 23184,
+ "eskf_vel_update_flop": 17964,
+ "eskf_state_floats": 691,
+ "load_kflops": {
+  "Махони (только фильтр, 100 Гц)": 20.0,
+  "EKF (только фильтр, 100 Гц)": 1437.0,
+  "Махони + LSTM×1, LSTM 1 Гц": 389.94,
+  "Махони + LSTM×5, LSTM 1 Гц": 1869.7,
+  "EKF + LSTM×1, LSTM 1 Гц": 1824.904,
+  "EKF + LSTM×5, LSTM 1 Гц": 3304.664,
+  "Махони + LSTM×1, LSTM 100 Гц (как в первой версии)": 37014.0
+ },
+ "ratio_filter_only": 71.85,
+ "ratio_total_single": 4.679961019644048,
+ "mem_mahony_bytes": 40,
+ "mem_eskf_bytes": 2764,
+ "bench_us": {
+  "mahony": 6.485740002244711,
+  "eskf_predict": 45.58015500078909
+ }
+}
